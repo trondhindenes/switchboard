@@ -113,6 +113,9 @@ func TestCompileAndEvaluate(t *testing.T) {
 	if _, ok := m["targeting"]; !ok {
 		t.Fatalf("no targeting: %s", out)
 	}
+	if m["trackEvents"] != true {
+		t.Fatalf("trackEvents must be written explicitly for tracked flags: %s", out)
+	}
 
 	r := Evaluate(f.Key, out, map[string]any{"targetingKey": "u1", "email": "kari@acme.com"})
 	if r.Variant != "on" || r.Value != true || r.RuleName != "staff" {

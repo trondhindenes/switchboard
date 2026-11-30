@@ -106,10 +106,11 @@ func toInternal(f model.Flag, fe model.FlagEnvironment, segments map[string]mode
 		t := true
 		out.Disable = &t
 	}
-	if !fe.TrackEvents {
-		fls := false
-		out.TrackEvents = &fls
-	}
+	// Always written out: GOFF's relay reads a missing trackEvents as true, but
+	// some in-process providers (the .NET one) read it as false and never
+	// report evaluations.
+	trackEvents := fe.TrackEvents
+	out.TrackEvents = &trackEvents
 	meta := map[string]any{}
 	if f.Name != "" {
 		meta["name"] = f.Name
