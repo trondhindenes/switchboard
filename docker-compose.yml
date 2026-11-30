@@ -1,0 +1,88 @@
+# Local development stack: Postgres, the admin system and a GO Feature Flag
+# relay proxy wired to it in both directions. The admin system writes the
+# relay proxy's config file (flag sets and API keys) into a shared volume, and
+# the relay proxy reloads it when it changes.
+#
+#   docker compose up --build
+#
+# Host ports can be overridden: PG_PORT, APP_PORT, RELAY_PORT, TESTAPP_PORT.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: goff_admin
+      POSTGRES_PASSWORD: goff_admin
+      POSTGRES_DB: goff_admin
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U goff_admin -d goff_admin"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  admin:
+    build: .
+    environment:
+      DATABASE_URL: postgres://goff_admin:goff_admin@db:5432/goff_admin?sslmode=disable
+      WEBHOOK_SECRET: dev-webhook-secret
+      PUBLIC_URL: http://admin:8080
+      GOFF_DATABASE_URI: postgres://goff_reader:goff_reader@db:5432/goff_admin
+      RELAY_CONFIG_PATH: /relay-config/goff-proxy.yml
+      # Known keys for local development (the test app and loadgen use them).
+      # Real keys are created under Settings -> API keys.
+      BOOTSTRAP_API_KEYS: >-
+        development:server:dev-api-key,development:client:dev-client-key,
+        production:server:prod-api-key,production:client:prod-client-key
+      LOG_LEVEL: debug
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - relay-config:/relay-config
+    healthcheck:
+      test: ["CMD", "/goff-admin", "healthcheck"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+
+  relay-proxy:
+    image: gofeatureflag/go-feature-flag:v1.59.1
+    volumes:
+      - relay-config:/goff:ro
+    command: ["/go-feature-flag", "--config", "/goff/goff-proxy.yml"]
+    ports:
+      - "${RELAY_PORT:-1031}:1031"
+    depends_on:
+      db:
+        condition: service_healthy
+      admin:
+        condition: service_healthy # it writes the config file before it reports healthy
+
+  # Flag test app (testapp/). Source is mounted, so edits hot-reload.
+  testapp:
+    image: node:24-alpine
+    working_dir: /app
+    command: ["sh", "-c", "npm install --no-audit --no-fund && npx vite --host 0.0.0.0"]
+    environment:
+      RELAY_URL: http://relay-proxy:1031
+      ADMIN_URL: http://admin:8080
+      VITE_PORT: "5180"
+    volumes:
+      - ./testapp:/app
+      - testapp-node-modules:/app/node_modules # Linux binaries, kept apart from a host install
+    ports:
+      - "${TESTAPP_PORT:-5180}:5180"
+    depends_on:
+      - relay-proxy
+      - admin
+
+volumes:
+  pgdata:
+  relay-config:
+  testapp-node-modules:
