@@ -1,4 +1,4 @@
-module github.com/go-feature-flag-admin/goff-admin
+module github.com/trondhindenes/switchboard
 
 go 1.27.3
 

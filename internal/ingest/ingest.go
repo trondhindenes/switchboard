@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/store"
+	"github.com/trondhindenes/switchboard/internal/store"
 )
 
 const maxBody = 32 << 20

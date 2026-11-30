@@ -14,7 +14,7 @@ import (
 	"github.com/thomaspoignant/go-feature-flag/modules/core/ffcontext"
 	"github.com/thomaspoignant/go-feature-flag/modules/core/flag"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/model"
 )
 
 // FlagError reports why a flag could not be compiled.

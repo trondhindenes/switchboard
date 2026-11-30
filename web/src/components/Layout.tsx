@@ -14,7 +14,7 @@ export function Layout() {
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-mark">⚑</div>
-          Flag Admin
+          Switchboard
         </div>
         <NavLink to="/flags" className="nav-link">Flags</NavLink>
         <NavLink to="/deploy" className="nav-link">

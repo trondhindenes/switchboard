@@ -11,7 +11,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/model"
 )
 
 var (

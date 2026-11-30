@@ -10,16 +10,16 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_USER: goff_admin
-      POSTGRES_PASSWORD: goff_admin
-      POSTGRES_DB: goff_admin
+      POSTGRES_USER: switchboard
+      POSTGRES_PASSWORD: switchboard
+      POSTGRES_DB: switchboard
     ports:
       - "${PG_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U goff_admin -d goff_admin"]
+      test: ["CMD-SHELL", "pg_isready -U switchboard -d switchboard"]
       interval: 2s
       timeout: 3s
       retries: 30
@@ -27,10 +27,10 @@ services:
   admin:
     build: .
     environment:
-      DATABASE_URL: postgres://goff_admin:goff_admin@db:5432/goff_admin?sslmode=disable
+      DATABASE_URL: postgres://switchboard:switchboard@db:5432/switchboard?sslmode=disable
       WEBHOOK_SECRET: dev-webhook-secret
       PUBLIC_URL: http://admin:8080
-      GOFF_DATABASE_URI: postgres://goff_reader:goff_reader@db:5432/goff_admin
+      GOFF_DATABASE_URI: postgres://goff_reader:goff_reader@db:5432/switchboard
       RELAY_CONFIG_PATH: /relay-config/goff-proxy.yml
       # Known keys for local development (the test app and loadgen use them).
       # Real keys are created under Settings -> API keys.
@@ -43,7 +43,7 @@ services:
     volumes:
       - relay-config:/relay-config
     healthcheck:
-      test: ["CMD", "/goff-admin", "healthcheck"]
+      test: ["CMD", "/switchboard", "healthcheck"]
       interval: 2s
       timeout: 3s
       retries: 30

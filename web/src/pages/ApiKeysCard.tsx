@@ -12,10 +12,10 @@ export function flagSetName(env: string, kind: APIKeyKind) {
   return kind === 'client' ? `${env}-client` : env
 }
 
-// "goff_cli_…wxyz"; keys without the goff_ prefix (bootstrapped ones) become "••••wxyz".
+// "sb_cli_…wxyz" for generated keys; others (bootstrapped ones) become "••••wxyz".
 function mask(k: string) {
   if (k.length <= 8) return '•'.repeat(k.length)
-  const prefix = k.startsWith('goff_') ? k.slice(0, k.indexOf('_', 5) + 1) : ''
+  const prefix = ['sb_srv_', 'sb_cli_'].find((p) => k.startsWith(p)) ?? ''
   return prefix ? `${prefix}…${k.slice(-4)}` : `••••${k.slice(-4)}`
 }
 

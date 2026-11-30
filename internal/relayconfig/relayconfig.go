@@ -17,7 +17,13 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/model"
+)
+
+// Prefixes of generated API keys, so people can tell what kind of key they hold.
+const (
+	APIKeyPrefixServer = "sb_srv_"
+	APIKeyPrefixClient = "sb_cli_"
 )
 
 // Options are the parts of the config that come from this service's settings.
@@ -124,15 +130,15 @@ func q(s string) string {
 	return b.String()
 }
 
-// MaskKey shortens a key for display: "goff_cli_…wxyz", or "••••wxyz" for keys
-// without the goff_ prefix.
+// MaskKey shortens a key for display: "sb_cli_…wxyz" for generated keys, or
+// "••••wxyz" for others.
 func MaskKey(k string) string {
 	if len(k) <= 8 {
 		return strings.Repeat("•", len(k))
 	}
-	if strings.HasPrefix(k, "goff_") {
-		if i := strings.IndexByte(k[5:], '_'); i >= 0 {
-			return k[:5+i+1] + "…" + k[len(k)-4:]
+	for _, p := range []string{APIKeyPrefixServer, APIKeyPrefixClient} {
+		if strings.HasPrefix(k, p) {
+			return p + "…" + k[len(k)-4:]
 		}
 	}
 	return "••••" + k[len(k)-4:]

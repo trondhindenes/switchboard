@@ -14,7 +14,7 @@ const EnvContext = createContext<EnvContextValue>({ envKey: '', setEnvKey: () =>
 
 function readStoredEnv(): string {
   try {
-    return localStorage.getItem('goff-admin.env') ?? ''
+    return localStorage.getItem('switchboard.env') ?? ''
   } catch {
     return ''
   }
@@ -35,7 +35,7 @@ export function EnvProvider({ children }: { children: ReactNode }) {
   const setEnvKey = (k: string) => {
     setEnvKeyState(k)
     try {
-      localStorage.setItem('goff-admin.env', k)
+      localStorage.setItem('switchboard.env', k)
     } catch {
       /* ignore */
     }

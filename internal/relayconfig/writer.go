@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/model"
 )
 
 // Source provides the environments and API keys the config is built from.
@@ -21,7 +21,7 @@ type Source interface {
 	ListAPIKeys(ctx context.Context, includeRevoked bool) ([]model.APIKey, error)
 }
 
-const fileHeader = `GO Feature Flag relay proxy configuration, written by goff-admin.
+const fileHeader = `GO Feature Flag relay proxy configuration, written by Switchboard.
 Do not edit: it is regenerated whenever environments or API keys change.`
 
 // Writer keeps the relay proxy's config file in sync with the database. It

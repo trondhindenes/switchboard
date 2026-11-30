@@ -1,5 +1,5 @@
 node_modules/
 internal/webui/dist/*
 !internal/webui/dist/.keep
-/goff-admin
+/switchboard
 .env

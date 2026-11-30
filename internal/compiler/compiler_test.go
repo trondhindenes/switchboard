@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/model"
 )
 
 func raw(s string) json.RawMessage { return json.RawMessage(s) }

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/model"
 )
 
 func (a *API) listAPIKeys(w http.ResponseWriter, r *http.Request) {

@@ -1,4 +1,4 @@
-// Command goff-admin runs the GO Feature Flag admin system: API, UI and the
+// Command switchboard runs Switchboard, the admin system for GO Feature Flag: API, UI and the
 // ingest endpoints the relay proxy pushes to.
 package main
 
@@ -17,13 +17,13 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/api"
-	"github.com/go-feature-flag-admin/goff-admin/internal/ingest"
-	"github.com/go-feature-flag-admin/goff-admin/internal/migrations"
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
-	"github.com/go-feature-flag-admin/goff-admin/internal/relayconfig"
-	"github.com/go-feature-flag-admin/goff-admin/internal/store"
-	"github.com/go-feature-flag-admin/goff-admin/internal/webui"
+	"github.com/trondhindenes/switchboard/internal/api"
+	"github.com/trondhindenes/switchboard/internal/ingest"
+	"github.com/trondhindenes/switchboard/internal/migrations"
+	"github.com/trondhindenes/switchboard/internal/model"
+	"github.com/trondhindenes/switchboard/internal/relayconfig"
+	"github.com/trondhindenes/switchboard/internal/store"
+	"github.com/trondhindenes/switchboard/internal/webui"
 )
 
 func env(key, def string) string {
@@ -34,7 +34,7 @@ func env(key, def string) string {
 }
 
 func main() {
-	// "goff-admin healthcheck" lets container healthchecks run without a shell or curl.
+	// "switchboard healthcheck" lets container healthchecks run without a shell or curl.
 	if len(os.Args) > 1 && os.Args[1] == "healthcheck" {
 		os.Exit(healthcheck())
 	}
@@ -53,7 +53,7 @@ func run(log *slog.Logger) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	dbURL := env("DATABASE_URL", "postgres://goff_admin:goff_admin@localhost:5432/goff_admin?sslmode=disable")
+	dbURL := env("DATABASE_URL", "postgres://switchboard:switchboard@localhost:5432/switchboard?sslmode=disable")
 	addr := env("LISTEN_ADDR", ":8080")
 	secret := os.Getenv("WEBHOOK_SECRET")
 	retentionDays, _ := strconv.Atoi(env("EVENT_RETENTION_DAYS", "90"))
@@ -127,7 +127,7 @@ func run(log *slog.Logger) error {
 		defer cancel()
 		_ = srv.Shutdown(shutdownCtx)
 	}()
-	log.Info("goff-admin listening", "addr", addr)
+	log.Info("switchboard listening", "addr", addr)
 	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}

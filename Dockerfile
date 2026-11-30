@@ -12,13 +12,13 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 COPY --from=web /src/internal/webui/dist ./internal/webui/dist
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/goff-admin ./cmd/goff-admin
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/switchboard ./cmd/switchboard
 # Where the relay proxy config is written (RELAY_CONFIG_PATH). A volume mounted
 # here starts out owned by the nonroot user, so the service can write to it.
 RUN mkdir -p /out/relay-config
 
 FROM gcr.io/distroless/static-debian12:nonroot
-COPY --from=build /out/goff-admin /goff-admin
+COPY --from=build /out/switchboard /switchboard
 COPY --from=build --chown=65532:65532 /out/relay-config /relay-config
 EXPOSE 8080
-ENTRYPOINT ["/goff-admin"]
+ENTRYPOINT ["/switchboard"]

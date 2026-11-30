@@ -10,7 +10,7 @@ web: ## Build the UI into internal/webui/dist (embedded in the binary)
 	cd web && npm ci && npm run build
 
 build: web
-	go build -o goff-admin ./cmd/goff-admin
+	go build -o switchboard ./cmd/switchboard
 
 test:
 	go test ./...

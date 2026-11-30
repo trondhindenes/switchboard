@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/compiler"
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
-	"github.com/go-feature-flag-admin/goff-admin/internal/store"
+	"github.com/trondhindenes/switchboard/internal/compiler"
+	"github.com/trondhindenes/switchboard/internal/model"
+	"github.com/trondhindenes/switchboard/internal/store"
 )
 
 func (a *API) meta(w http.ResponseWriter, r *http.Request) {

@@ -1,4 +1,4 @@
-// Typed client for the goff-admin API.
+// Typed client for the Switchboard API.
 
 export type FlagType = 'boolean' | 'string' | 'number' | 'json'
 

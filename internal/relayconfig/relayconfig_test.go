@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/model"
 )
 
 func TestFlagSets(t *testing.T) {
@@ -60,7 +60,7 @@ func TestRenderIsDeterministicAndQuoted(t *testing.T) {
 }
 
 func TestMaskKey(t *testing.T) {
-	if got := MaskKey("goff_cli_abcdefghijklmnop"); got != "goff_cli_…mnop" {
+	if got := MaskKey("sb_cli_abcdefghijklmnop"); got != "sb_cli_…mnop" {
 		t.Errorf("got %q", got)
 	}
 	if got := MaskKey("dev-client-key"); got != "••••-key" {

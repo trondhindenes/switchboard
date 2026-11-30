@@ -1,6 +1,6 @@
-# goff-admin
+# Switchboard
 
-An administration system for [GO Feature Flag](https://github.com/thomaspoignant/go-feature-flag) (GOFF).
+Switchboard is an administration system for [GO Feature Flag](https://github.com/thomaspoignant/go-feature-flag) (GOFF).
 GOFF's relay proxy stays the thing your apps talk to; this system is the source of truth for the flags.
 Here you create flags, set targeting per environment, deploy, roll back and look at evaluation stats.
 
@@ -66,7 +66,7 @@ UI development with hot reload: `make dev-ui` (Vite proxies `/api` to the admin 
 
 | Variable | Default | |
 |---|---|---|
-| `DATABASE_URL` | `postgres://goff_admin:goff_admin@localhost:5432/goff_admin?sslmode=disable` | Admin database (migrations run on start) |
+| `DATABASE_URL` | `postgres://switchboard:switchboard@localhost:5432/switchboard?sslmode=disable` | Admin database (migrations run on start) |
 | `LISTEN_ADDR` | `:8080` | |
 | `WEBHOOK_SECRET` | *(empty)* | HMAC secret shared with the relay proxy's exporters/notifiers. Empty accepts unsigned requests (logged as a warning). |
 | `PUBLIC_URL` | `http://localhost:8080` | How the relay proxy reaches this service; used in the generated relay config |
@@ -93,7 +93,7 @@ SDKs, so a public key never exposes backend-only flags or their targeting rules.
 ## Layout
 
 ```
-cmd/goff-admin     server entry point
+cmd/switchboard    server entry point
 cmd/loadgen        evaluation load generator for local testing
 testapp/           browser test app (OpenFeature web SDK) for trying flag evaluations
 internal/compiler  admin model → GOFF config, validation and evaluation via GOFF's core module

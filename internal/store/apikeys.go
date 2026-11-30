@@ -8,7 +8,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/model"
+	"github.com/trondhindenes/switchboard/internal/relayconfig"
 )
 
 const apiKeyColumns = `k.id, e.key, k.name, k.kind, k.key, k.created_by, k.created_at, k.revoked_by, k.revoked_at`
@@ -19,14 +20,14 @@ func scanAPIKey(r pgx.CollectableRow) (model.APIKey, error) {
 	return k, err
 }
 
-// NewAPIKeyValue returns a random key such as "goff_cli_3kq...". The prefix
+// NewAPIKeyValue returns a random key such as "sb_cli_3kq...". The prefix
 // tells people what kind of key they are looking at.
 func NewAPIKeyValue(kind model.APIKeyKind) string {
 	b := make([]byte, 20)
 	_, _ = rand.Read(b)
-	prefix := "goff_srv_"
+	prefix := relayconfig.APIKeyPrefixServer
 	if kind == model.APIKeyClient {
-		prefix = "goff_cli_"
+		prefix = relayconfig.APIKeyPrefixClient
 	}
 	return prefix + strings.ToLower(base32.StdEncoding.WithPadding(base32.NoPadding).EncodeToString(b))
 }

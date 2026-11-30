@@ -7,8 +7,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/compiler"
-	"github.com/go-feature-flag-admin/goff-admin/internal/model"
+	"github.com/trondhindenes/switchboard/internal/compiler"
+	"github.com/trondhindenes/switchboard/internal/model"
 )
 
 const deploymentColumns = `d.id, e.key, d.version, d.comment, d.actor, d.status, d.rollback_of, d.created_at, d.confirmed_at,

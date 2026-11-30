@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/go-feature-flag-admin/goff-admin/internal/relayconfig"
-	"github.com/go-feature-flag-admin/goff-admin/internal/store"
+	"github.com/trondhindenes/switchboard/internal/relayconfig"
+	"github.com/trondhindenes/switchboard/internal/store"
 )
 
 type Config struct {
